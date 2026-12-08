@@ -1,8 +1,10 @@
 // تخزين دائم بسيط (ملف JSON): اللاعبون + نتائج كل زوج لاعبين
+// على Render: الملف يُمسح عند كل نشر/إعادة تشغيل في الخطة المجانية.
+// لحفظ دائم: أضف Disk على Render واضبط DATA_FILE=/data/data.json
 const fs = require('fs');
 const path = require('path');
 
-const FILE = path.join(__dirname, '..', 'data.json');
+const FILE = process.env.DATA_FILE || path.join(__dirname, '..', 'data.json');
 let data = { players: {}, h2h: {} };
 try {
   data = JSON.parse(fs.readFileSync(FILE, 'utf8'));
