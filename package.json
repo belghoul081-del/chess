@@ -1,0 +1,7 @@
+{
+  "name": "chess-tools-server",
+  "version": "1.0.0",
+  "main": "src/index.js",
+  "scripts": { "start": "node src/index.js" },
+  "dependencies": { "socket.io": "^4.7.5" }
+}
